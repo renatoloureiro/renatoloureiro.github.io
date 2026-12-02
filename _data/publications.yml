@@ -1,0 +1,61 @@
+# Publications, newest first. The list, the year headings and the BibTeX entries
+# are all generated from this file.
+#
+# - id:       BibTeX key
+#   title:
+#   authors:  list of full names (site.author.name is underlined automatically)
+#   type:     Preprint | Conference | Journal | Thesis
+#   venue:    conference, journal or school (optional)
+#   year:
+#   url:      link for the title (optional)
+#   doi:      (optional)
+#   selected: true shows the entry on the home page
+#   links:    extra buttons (optional), e.g. - { name: PDF, url: /files/paper.pdf }
+
+- id: worstcase:mcss26
+  title: "Worst-Case Probability Bounds for Finite-Horizon Safety under Moment Uncertainty"
+  authors: [Renato Loureiro, Torbjørn Cunis]
+  type: Preprint
+  year: 2026
+  selected: true
+
+- id: realtime:scitech25
+  title: "Real-Time Cooperative Target Allocation for Guided Missiles: Leveraging Optimal Control and Multiple Trajectories"
+  authors: [Renato Loureiro, Marc Schneider, Torbjørn Cunis, Walter Fichter]
+  type: Conference
+  venue: AIAA Scitech Forum
+  year: 2025
+  url: https://arc.aiaa.org/doi/abs/10.2514/6.2025-1907
+  doi: 10.2514/6.2025-1907
+  selected: true
+
+- id: rroa:acc25
+  title: "Estimating Robust Regions of Attraction with Uncertain Equilibrium Points"
+  authors: [Renato Loureiro, Torbjørn Cunis]
+  type: Conference
+  venue: American Control Conference (ACC)
+  year: 2025
+  selected: true
+
+- id: observ:acc25
+  title: "Nonlinear Observer Synthesis for Stochastic Polynomial Dynamical Systems"
+  authors: [Renato Loureiro, Torbjørn Cunis]
+  type: Conference
+  venue: American Control Conference (ACC)
+  year: 2025
+  selected: true
+
+- id: marc:eurognc24
+  title: "Trajectory Prediction for Missile Targets: A Probabilistic Approach Using Machine Learning"
+  authors: [Marc Schneider, Renato Loureiro, Torbjørn Cunis, Walter Fichter]
+  type: Conference
+  venue: Proceedings of the CEAS EuroGNC conference
+  year: 2024
+
+- id: renato:mthesis
+  title: "Analysis and Comparison of Iterative Bilinear Sum-of-Squares Region of Attraction Estimation Algorithms"
+  authors: [Renato Loureiro]
+  type: Thesis
+  venue: Instituto Superior Técnico, University of Lisbon
+  year: 2022
+  url: https://scholar.tecnico.ulisboa.pt/records/iaM1bppeDhCY0kvTdA-5kf6Y7DyRUykzmChc

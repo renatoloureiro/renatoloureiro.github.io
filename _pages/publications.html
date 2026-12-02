@@ -1,15 +1,13 @@
 ---
-layout: archive
-title: "Publications"
+title: Publications
 permalink: /publications/
-author_profile: true
 ---
+<input id="publication-filter" class="filter" type="search" placeholder="Type to filter" aria-label="Filter publications" autocomplete="off" spellcheck="false">
 
-<!--
-{% if site.author.googlescholar %}
-  <div class="wordwrap news-content">You can also find my articles on <a href="https://scholar.google.com/citations?user=yD2BH1QAAAAJ&hl=en">my Google Scholar profile</a>.</div>
-{% endif %}
--->
-{% include bibere/byyear.html %}
-
-
+{% assign years = site.data.publications | group_by: "year" | sort: "name" | reverse %}
+{% for year in years %}
+  <section class="year">
+    <h2 id="{{ year.name }}">{{ year.name }}</h2>
+    {% include publications.html items=year.items %}
+  </section>
+{% endfor %}

@@ -1,0 +1,28 @@
+{% comment %} Parameter: items, a list of entries from _data/publications.yml. {% endcomment %}
+<ol class="publications">
+  {% for paper in include.items %}
+    <li class="row">
+      <div><span class="badge badge-{{ paper.type | slugify }}">{{ paper.type }}</span></div>
+      <div>
+        <div class="title">
+          {% if paper.url %}<a href="{{ paper.url }}">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}
+        </div>
+        <div>
+          {% for author in paper.authors %}
+            {%- if forloop.last and forloop.length > 1 %} and {% endif -%}
+            {%- if author == site.author.name %}<span class="me">{{ author }}</span>{% else %}{{ author }}{% endif -%}
+            {%- if forloop.length > 2 and forloop.rindex > 1 %}, {% endif -%}
+          {% endfor %}
+        </div>
+        <div>{% if paper.venue %}<em>{{ paper.venue }}</em>, {% endif %}{{ paper.year }}</div>
+        <div class="links">
+          {% for link in paper.links %}
+            <a class="button" href="{{ link.url }}">{{ link.name }}</a>
+          {% endfor %}
+          <button class="button" type="button" data-bibtex aria-expanded="false">Bib</button>
+        </div>
+        <pre class="bibtex" hidden>{% include bibtex.html paper=paper %}</pre>
+      </div>
+    </li>
+  {% endfor %}
+</ol>

@@ -1,0 +1,32 @@
+---
+layout: default
+---
+<h1><strong>{{ site.author.first_name }}</strong> {{ site.author.last_name }}</h1>
+<p class="subtitle">{{ site.author.position }}</p>
+
+<section class="bio">
+  <img class="avatar" src="{{ site.author.avatar | relative_url }}" alt="Portrait of {{ site.author.name }}" width="270" height="270">
+  {{ content }}
+</section>
+
+<section>
+  <h2><a href="{{ '/news/' | relative_url }}">News</a></h2>
+  {% include news.html limit=3 %}
+  <p><a href="{{ '/news/' | relative_url }}">All news →</a></p>
+</section>
+
+<section>
+  <h2><a href="{{ '/publications/' | relative_url }}">Selected Publications</a></h2>
+  {% assign selected = site.data.publications | where: "selected", true %}
+  {% include publications.html items=selected %}
+</section>
+
+<ul class="contact">
+  {% for item in site.contact %}
+    <li>
+      <a href="{{ item.url }}" title="{{ item.title }}" aria-label="{{ item.title }}">
+        {% include icons/{{ item.icon }}.svg %}
+      </a>
+    </li>
+  {% endfor %}
+</ul>

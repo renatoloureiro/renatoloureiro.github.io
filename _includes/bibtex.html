@@ -1,0 +1,21 @@
+{%- comment -%} Parameter: paper. Braces are variables because Liquid cannot print them next to its own. {%- endcomment -%}
+{%- assign paper = include.paper -%}
+{%- assign l = "{" -%}
+{%- assign r = "}" -%}
+{%- case paper.type -%}
+  {%- when "Conference" -%}{%- assign entry = "inproceedings" -%}{%- assign venue_field = "booktitle" -%}
+  {%- when "Journal" -%}{%- assign entry = "article" -%}{%- assign venue_field = "journal" -%}
+  {%- when "Thesis" -%}{%- assign entry = "mastersthesis" -%}{%- assign venue_field = "school" -%}
+  {%- else -%}{%- assign entry = "misc" -%}{%- assign venue_field = "howpublished" -%}
+{%- endcase -%}
+@{{ entry }}{{ l }}{{ paper.id }},
+  title = {{ l }}{{ l }}{{ paper.title }}{{ r }}{{ r }},
+  author = {{ l }}{{ paper.authors | join: " and " }}{{ r }},
+{%- if paper.venue %}
+  {{ venue_field }} = {{ l }}{{ paper.venue }}{{ r }},
+{%- endif %}
+{%- if paper.doi %}
+  doi = {{ l }}{{ paper.doi }}{{ r }},
+{%- endif %}
+  year = {{ l }}{{ paper.year }}{{ r }}
+{{ r }}

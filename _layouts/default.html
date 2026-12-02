@@ -1,41 +1,22 @@
----
-layout: compress
----
-
-{% include base_path %}
-
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
+<html lang="{{ site.lang }}">
   <head>
     {% include head.html %}
-    {% include head/custom.html %}
   </head>
-
   <body>
+    {% include header.html %}
 
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
+    <main class="container">
+      {% if page.title %}
+        <h1>{{ page.title }}</h1>
+      {% endif %}
+      {{ content }}
+    </main>
 
-    {{ content }}
-
-    <!-- <div class="page__footer"> -->
-      <footer style="
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;          
-        width: 100%;
-        background-color: black;
-        color: white;
-        text-align: center;
-        padding: 0.75em 0;
-        font-size: 0.5em;
-        z-index: 9999;">
-        © Copyright 2025 Renato Loureiro. Powered by Jekyll, AcademicPages. Hosted by GitHub Pages.
-      </footer>
-    <!-- </div> -->
-
-    {% include scripts.html %}
-
+    <footer class="site-footer">
+      © Copyright {{ site.time | date: "%Y" }} {{ site.author.name }}. Powered by
+      <a href="https://jekyllrb.com/">Jekyll</a>. Hosted by
+      <a href="https://pages.github.com/">GitHub Pages</a>.
+    </footer>
   </body>
 </html>

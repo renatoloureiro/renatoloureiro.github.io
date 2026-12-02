@@ -1,56 +1,34 @@
 ---
-layout: archive
-title:
+title: Teaching
 permalink: /teaching/
-author_profile: true
 ---
-
-{% include base_path %}
-
-<section id="supervised-students">
-  <h2 style="font-size: 1.1em;"> Supervised Students </h2>
-  <h3>Master Theses</h3>
-  <ul style="font-size:0.9em;">
-    {% assign master_students = site.data.students | where: "degree", "Master" | sort: "year" | reverse %}
-    {% for student in master_students %}
-      <li><strong>{{ student.name }}</strong> — {{ student.thesis }} ({{ student.year }})</li>
-    {% endfor %}
-  </ul>
-
-  {% assign bachelor_students = site.data.students | where: "degree", "Bachelor" | sort: "year" | reverse %}
-  {% if bachelor_students.size > 0 %}
-    <h3>Bachelor Theses</h3>
-    <ul style="font-size:0.9em;">
-      {% for student in bachelor_students %}
-        <li><strong>{{ student.name }}</strong> — "{{ student.thesis }}" ({{ student.year }})</li>
-      {% endfor %}
-    </ul>
-  {% endif %}
-</section>
-
-<h2 style="font-size: 1.1em;"> Teaching Experience </h2>
-
-{% assign grouped_teaching = site.teaching | group_by_exp:"item", "item.title | append: '___' | append: item.type" %}
-
-<ul class="teaching-list news-content", style="font-size:0.9em">
-  {% for group in grouped_teaching %}
-    {% assign parts = group.name | split: "___" %}
-    {% assign course_title = parts[0] %}
-    {% assign course_type = parts[1] %}
-    {% assign sorted_posts = group.items | sort: "date" %}
-
+<h2>Teaching Experience</h2>
+<ul>
+  {% for course in site.data.teaching %}
     <li>
-      {% if sorted_posts[0].class_url %}
-        <strong><a href="{{ sorted_posts[0].class_url }}" target="_blank" rel="noopener noreferrer">{{ course_title }}</a></strong>
-      {% else %}
-        <strong>{{ course_title }}</strong>
-      {% endif %}
-      ({{ course_type }}):
+      <a href="{{ course.url }}">{{ course.title }}</a> ({{ course.role }})
       <ul>
-        {% for post in sorted_posts %}
-          <li>{{ post.semester }}</li>
+        {% for semester in course.semesters %}
+          <li>{{ semester }}</li>
         {% endfor %}
       </ul>
     </li>
   {% endfor %}
 </ul>
+
+<h2>Supervised Students</h2>
+{% assign degrees = "Master,Bachelor" | split: "," %}
+{% for degree in degrees %}
+  {% assign students = site.data.students | where: "degree", degree | sort: "year" | reverse %}
+  {% if students.size > 0 %}
+    <h3>{{ degree }} Theses</h3>
+    <ul>
+      {% for student in students %}
+        <li>
+          <strong>{{ student.name }}</strong>{% if student.thesis %} — {{ student.thesis }}{% endif %}
+          ({% if student.ongoing %}ongoing, {% endif %}{{ student.year }})
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endfor %}

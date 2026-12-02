@@ -1,0 +1,22 @@
+<header class="site-header">
+  <nav class="container" aria-label="Main">
+    {% if page.url != "/" %}
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <strong>{{ site.author.first_name }}</strong> {{ site.author.last_name }}
+      </a>
+    {% endif %}
+    <ul>
+      {% for link in site.data.navigation %}
+        <li>
+          <a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        </li>
+      {% endfor %}
+      <li>
+        <button id="theme-toggle" type="button" title="Change theme" aria-label="Change theme">
+          {% include icons/sun.svg %}
+          {% include icons/moon.svg %}
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>

@@ -1,0 +1,11 @@
+{% comment %} Newest first. Parameter: limit (optional). {% endcomment %}
+{% assign news = site.news | sort: "date" | reverse %}
+{% assign limit = include.limit | default: news.size %}
+<dl class="news">
+  {% for item in news limit: limit %}
+    <div class="row">
+      <dt><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %d, %Y" }}</time></dt>
+      <dd>{{ item.content | markdownify }}</dd>
+    </div>
+  {% endfor %}
+</dl>

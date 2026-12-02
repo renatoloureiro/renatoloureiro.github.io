@@ -1,43 +1,394 @@
 ---
 ---
+/* Fonts ------------------------------------------------------------------ */
 
-/*
- * This file controls what is imported from /_sass
- *
- * Note that the files are processed in the order they are imported, so they are partly
-   sorted by the dependencies. Also, the first two lines of the file are required by Jekyll.
- */
+@font-face {
+  font-family: Roboto;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/roboto.woff2") format("woff2");
+}
 
-@import
-    "vendor/breakpoint/breakpoint",
+@font-face {
+  font-family: Roboto;
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/roboto-italic.woff2") format("woff2");
+}
 
-    "themes",
-    "theme/default",
-    "theme/dark",
+/* Colors ----------------------------------------------------------------- */
 
-    "include/mixins",
-    "vendor/susy/susy",
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --text: #494e52;
+  --link: #52adc8;
+  --link-hover: #235f6e;
+  --title: #418de5;
+  --border: #e4e5e7;
+  --muted: #bdc1c4;
+  --code-bg: #fafafa;
+}
 
-    "layout/reset",
-    "layout/base",
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #474747;
+  --text: #fff;
+  --link: #4ab9d4;
+  --link-hover: #bdc1c4;
+  --title: #4ab9d4;
+  --border: #7a8288;
+  --muted: #bdc1c4;
+  --code-bg: #3a3a3a;
+}
 
-    "include/utilities",
-    "layout/tables",
-    "layout/buttons",
-    "layout/notices",
-    "layout/masthead",
-    "layout/navigation",
-    "layout/footer",
-    "syntax",
+/* Base ------------------------------------------------------------------- */
 
-    "layout/forms",
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-    "layout/page",
-    "layout/archive",
-    "layout/sidebar",
+[hidden] {
+  display: none !important;
+}
 
-    "vendor/font-awesome/fontawesome",
-    "vendor/font-awesome/solid",
-    "vendor/font-awesome/brands",
-    "bibere"
-;
+html {
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 300 1rem/1.5 Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5rem;
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { margin-top: 1.5rem; font-size: 2rem; }
+h3 { margin-top: 1rem; font-size: 1.4rem; }
+
+h2 a {
+  color: inherit;
+  font-weight: inherit;
+}
+
+p,
+ul {
+  margin: 0 0 1rem;
+}
+
+ul ul {
+  margin-bottom: 0.5rem;
+}
+
+strong {
+  font-weight: 500;
+}
+
+h1 strong,
+.brand strong {
+  font-weight: 700;
+}
+
+a {
+  color: var(--link);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.icon {
+  display: block;
+  height: 1em;
+  fill: currentColor;
+}
+
+.container {
+  width: 100%;
+  max-width: 930px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+main.container {
+  flex: 1;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+/* Label on the left, content on the right (news and publications) */
+.row {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 0 1.25rem;
+  margin-bottom: 1rem;
+}
+
+/* Header and footer ------------------------------------------------------ */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+
+  nav {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+  }
+
+  ul {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 0 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: var(--text);
+    font-weight: 300;
+  }
+
+  a:hover,
+  button:hover {
+    color: var(--link);
+    text-decoration: none;
+  }
+
+  [aria-current] {
+    color: var(--link);
+    font-weight: 500;
+  }
+
+  .brand {
+    font-size: 1.25rem;
+  }
+}
+
+#theme-toggle {
+  display: block;
+  padding: 0.25rem;
+  border: 0;
+  background: none;
+}
+
+[data-theme="light"] #theme-toggle .icon:last-child,
+[data-theme="dark"] #theme-toggle .icon:first-child {
+  display: none;
+}
+
+.site-footer {
+  position: sticky;
+  bottom: 0;
+  padding: 0.6rem 15px;
+  background: #000;
+  color: #fff;
+  font-size: 0.75rem;
+  text-align: center;
+
+  a {
+    color: inherit;
+  }
+}
+
+/* Home ------------------------------------------------------------------- */
+
+.bio {
+  display: flow-root;
+}
+
+.avatar {
+  float: right;
+  width: 30%;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0 0 1rem 1.5rem;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16), 0 2px 10px rgba(0, 0, 0, 0.12);
+  object-fit: cover;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 3rem 0 0;
+  padding: 0;
+  font-size: 3.5rem;
+  list-style: none;
+
+  a {
+    color: var(--text);
+  }
+
+  a:hover {
+    color: var(--link);
+  }
+}
+
+/* News ------------------------------------------------------------------- */
+
+.news {
+  margin: 1rem 0 0;
+
+  dt {
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  p {
+    margin-bottom: 0.25rem;
+  }
+}
+
+/* Publications ----------------------------------------------------------- */
+
+.filter {
+  width: 100%;
+  max-width: 350px;
+  margin: 1rem 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--text);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.year h2 {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  text-align: right;
+}
+
+.publications {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  .title,
+  .title a {
+    color: var(--title);
+    font-weight: 400;
+  }
+
+  .me {
+    border-bottom: 1px solid;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.4rem;
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: #7a8288;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.badge-conference,
+.badge-journal {
+  background: #00587a;
+}
+
+.badge-preprint {
+  background: #c22eb4;
+}
+
+.button {
+  padding: 0.25rem 1rem;
+  border: 1px solid var(--text);
+  border-radius: 2px;
+  background: none;
+  color: var(--text);
+  font-size: 0.65rem;
+  font-weight: 400;
+  text-transform: uppercase;
+
+  &:hover {
+    border-color: var(--link);
+    color: var(--link);
+    text-decoration: none;
+  }
+}
+
+.bibtex {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem;
+  border-radius: 6px;
+  background: var(--code-bg);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Small screens ---------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  .brand {
+    display: none;
+  }
+
+  .site-header ul {
+    gap: 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .avatar {
+    float: none;
+    display: block;
+    width: 60%;
+    margin: 0 auto 1.5rem;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .publications .row {
+    gap: 0.35rem;
+  }
+}
