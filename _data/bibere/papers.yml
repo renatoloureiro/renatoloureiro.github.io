@@ -1,3 +1,11 @@
+worstcase:mcss26:
+  title: "Worst-Case Probability Bounds for Finite-Horizon Safety under Moment Uncertainty"
+  authors:
+    - "renato"
+    - "cunis"
+  year: 2026
+  type: Preprint
+
 realtime:scitech25:
   title: "Real-Time Cooperative Target Allocation for Guided Missiles: Leveraging Optimal Control and Multiple Trajectories"
   authors:
