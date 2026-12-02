@@ -1,4 +1,3 @@
-# renatoloureiro.github.io
 
 Source of my personal website, built with [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages.
 
